@@ -2,6 +2,9 @@
 # ns-cli — NIGHTSHIFT command-line interface (binary crate)
 # Package identity preserved from NS-00.3. Shared metadata is inherited from
 # the root workspace manifest — do not duplicate values here.
+#
+# The compiled binary is named `nightshift` (product name); the package keeps
+# the name `ns-cli` for workspace namespacing (ns-* = nightshift crates).
 # =============================================================================
 
 [package]
@@ -11,8 +14,14 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 
+[[bin]]
+name = "nightshift"
+path = "src/main.rs"
+
 # Inherit the workspace lint policy (unsafe_code = forbid, clippy baseline).
 [lints]
 workspace = true
 
 [dependencies]
+# Intentionally empty in NS-00: identity output needs only std. A CLI
+# framework (e.g. clap) is deferred until real subcommands exist (ADR-003).
