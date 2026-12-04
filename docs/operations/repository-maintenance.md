@@ -85,7 +85,7 @@ git status
 
 ### 5. Release Tagging Procedure
 
-When cutting a new milestone release (e.g., `v0.1.0`):
+When cutting a new milestone release (e.g., `v-NS-0.0.0`):
 
 1. **Verify Quality Gates:** Ensure all Section 9 verification checks pass locally.
 2. **Review CHANGELOG:** Update `CHANGELOG.md` with release notes, date, and completed work packages.
@@ -98,7 +98,7 @@ git status --short
 
 4. **Create Annotated Release Tag:**
 ```powershell
-git tag -a v0.1.0 -m "Release v0.1.0 — NS-00 Repository Bootstrap & Engineering Foundation"
+git tag -a v-NS-0.0.0 -m "Release v-NS-0.0.0 — NS-00 Repository Bootstrap & Engineering Foundation"
 
 ```
 
