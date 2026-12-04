@@ -1,0 +1,54 @@
+# =============================================================================
+# NIGHTSHIFT — Continuous Integration Pipeline
+# Established in NS-00.7. Runs automated verification gates on Windows runner.
+# =============================================================================
+
+name: CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    name: Workspace Verification (Windows 11 Runner)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source tree
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain (1.97)
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.97"
+          components: rustfmt, clippy
+
+      - name: Configure Cargo cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Verify workspace metadata (cargo metadata)
+        run: cargo metadata --no-deps --format-version 1
+
+      - name: Verify code formatting (cargo fmt)
+        run: cargo fmt --all -- --check
+
+      - name: Check compilation (cargo check)
+        run: cargo check --workspace
+
+      - name: Enforce static lints (cargo clippy)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Execute test suite (cargo test)
+        run: cargo test --workspace
+
+      - name: Build workspace binaries (cargo build)
+        run: cargo build --workspace
