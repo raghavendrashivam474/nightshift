@@ -1,0 +1,32 @@
+# =============================================================================
+# NIGHTSHIFT — repository hygiene (NS-00.5.G)
+# =============================================================================
+
+# --- Rust / Cargo ------------------------------------------------------------
+# Workspace build artifacts (never commit)
+/target
+
+# Cargo.lock IS tracked on purpose: this is an application workspace and the
+# lockfile guarantees reproducible builds for the NS-00 verification gates.
+
+# --- Environment & secrets ---------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Logs & temporary files --------------------------------------------------
+*.log
+logs/
+tmp/
+*.tmp
+
+# --- Editor / IDE artifacts (adjust if shared settings are ever adopted) -----
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# --- OS artifacts ------------------------------------------------------------
+Thumbs.db
+Desktop.ini
+.DS_Store

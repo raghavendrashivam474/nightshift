@@ -1,0 +1,18 @@
+# =============================================================================
+# ns-cli — NIGHTSHIFT command-line interface (binary crate)
+# Package identity preserved from NS-00.3. Shared metadata is inherited from
+# the root workspace manifest — do not duplicate values here.
+# =============================================================================
+
+[package]
+name = "ns-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+# Inherit the workspace lint policy (unsafe_code = forbid, clippy baseline).
+[lints]
+workspace = true
+
+[dependencies]

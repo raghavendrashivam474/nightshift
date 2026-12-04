@@ -1,0 +1,13 @@
+# =============================================================================
+# NIGHTSHIFT — Rust toolchain policy (NS-00.4)
+# =============================================================================
+# Policy:
+#   - Pin the MINOR series only ("1.97"). Patch releases are picked up
+#     automatically, so local machines and CI stay current without churn.
+#     The developer's local patch version must never be pinned here.
+#   - components = the pieces required by the NS-00 quality gates.
+#   - CI (.github/workflows/ci.yml) reads this file for reproducibility.
+[toolchain]
+channel = "1.97"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

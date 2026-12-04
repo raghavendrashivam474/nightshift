@@ -1,0 +1,37 @@
+# =============================================================================
+# NIGHTSHIFT — root Cargo workspace
+# Established in NS-00.4. This manifest owns workspace-level policy.
+# Product crates live under crates/ and inherit shared metadata from here.
+# =============================================================================
+
+[workspace]
+# Resolver 3 is the resolver appropriate for the Rust 2024 edition
+# (MSRV-aware dependency unification). The root is a virtual manifest,
+# so the resolver must be declared explicitly.
+resolver = "3"
+members = [
+    "crates/ns-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+# "UNLICENSED" marks a private, unreleased project: no license is granted.
+# The project owner may replace this later (e.g. MIT OR Apache-2.0);
+# no licensing decision is made by this file alone.
+license = "UNLICENSED"
+
+# Shared dependency versions. Entries are added ONLY when at least one
+# workspace member has a present, justified use case.
+# Policy reference: docs/engineering/development-guide.md (dependency policy).
+[workspace.dependencies]
+
+# Shared lint policy. Members opt in via [lints] workspace = true.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# Clippy warnings are promoted to errors by the quality gates:
+#   cargo clippy --workspace --all-targets -- -D warnings
+# Additional lint levels are added here only when justified by evidence.
