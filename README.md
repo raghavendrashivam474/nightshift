@@ -6,7 +6,7 @@
 [![CI](https://github.com/raghav/NIGHTSHIFT/actions/workflows/ci.yml/badge.svg)](https://github.com/raghav/NIGHTSHIFT/actions/workflows/ci.yml)
 [![Rust Version](https://img.shields.io/badge/rustc-1.97+-blue.svg)](https://www.rust-lang.org)
 [![Edition](https://img.shields.io/badge/edition-2024-purple.svg)](https://doc.rust-lang.org/edition-guide/rust-2024/index.html)
-[![License: UNLICENSED](https://img.shields.io/badge/license-UNLICENSED-lightgrey.svg)](#license)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
 
 ---
 
@@ -222,6 +222,6 @@ For complete security model specifications, see [Security Model](https://www.goo
 
 ## 9. License
 
-This repository is currently private and **UNLICENSED**. All rights reserved. Formal open source licensing terms may be established in future releases by the project owner.
+This project is licensed under the [MIT License](LICENSE).
 
 ```

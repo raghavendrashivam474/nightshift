@@ -20,7 +20,7 @@ rust-version = "1.97"
 # "UNLICENSED" marks a private, unreleased project: no license is granted.
 # The project owner may replace this later (e.g. MIT OR Apache-2.0);
 # no licensing decision is made by this file alone.
-license = "UNLICENSED"
+license = "MIT"
 
 # Shared dependency versions. Entries are added ONLY when at least one
 # workspace member has a present, justified use case.
